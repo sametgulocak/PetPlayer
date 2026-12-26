@@ -1,4 +1,7 @@
 # PetPlayer
+## ⬇️ [PetPlayer'ı indir (Windows 10/11, 64-bit)](https://github.com/samethazretleri/PetPlayer/releases/latest/download/PetPlayer-Setup.exe)
+
+İndirilen dosyayı çalıştır. Windows uyarı verirse **Ek bilgi → Yine de çalıştır**.
 
 Python, PySide6 ve libmpv ile yazılmış video oynatıcı.
 
