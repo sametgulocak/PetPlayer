@@ -465,7 +465,17 @@ class Window(FrameMixin, MenuMixin, QMainWindow):
         self.player.volume = 100 * (value / 100) ** 0.5
         self.video.volume_bar.show_level(value, self.player.mute)
         self.update_speaker()
-
+        
+    def keep_screen_on(self, playing):
+        """Video oynarken ekran kapanmasin."""
+        if sys.platform != "win32" or playing == getattr(self, "screen_locked", False):
+            return
+        self.screen_locked = playing
+        flags = 0x80000000                  # ES_CONTINUOUS
+        if playing:
+            flags |= 0x00000002 | 0x00000001    # ekran ve sistem acik kalsin
+        ctypes.windll.kernel32.SetThreadExecutionState(flags)
+        
     def refresh(self):
         # birakma olayi kacarsa (Alt+Tab, menu vb.) hiz 2x'te takili kalmasin
         if not QApplication.mouseButtons() & Qt.LeftButton:
@@ -494,6 +504,7 @@ class Window(FrameMixin, MenuMixin, QMainWindow):
         if duration and not self.seek.isSliderDown():
             self.seek.setValue(int(position / duration * 1000))
         stopped = self.player.pause or self.player.eof_reached or not duration
+        self.keep_screen_on(not stopped)
         name = "play" if stopped else "pause"
         if name != self.play_icon:
             self.play_icon = name
