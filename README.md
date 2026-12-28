@@ -35,3 +35,12 @@ python -m venv .venv
 ## Lisans
 
 GPL-3.0. Ayrıntılar `LICENSE` dosyasında.
+
+## Linux (CachyOS / Arch)
+
+```bash
+sudo sh -c 'printf "\n[petplayer]\nSigLevel = Optional TrustAll\nServer = https://github.com/samethazretleri/PetPlayer/releases/download/repo\n" >> /etc/pacman.conf'
+sudo pacman -Syu petplayer
+```
+
+İlk komut yalnızca bir kez çalıştırılır. Paket imzasızdır.
