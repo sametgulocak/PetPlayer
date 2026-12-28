@@ -16,3 +16,7 @@ icon.ico
 *.mkv
 *.srt
 *.exe
+linux/pkg/
+linux/src/
+*.pkg.tar.*
+repo/

@@ -17,6 +17,8 @@ def main():
         # yoksa gorev cubugunda Python'un ikonu gorunur
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("videoplayer.app")
     app = QApplication(sys.argv)
+    # Linux (Wayland) pencere ikonunu petplayer.desktop dosyasindan alir
+    app.setDesktopFileName("petplayer")
     app.setWindowIcon(QIcon(ICON_FILE))
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)

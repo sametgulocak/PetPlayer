@@ -1,0 +1,20 @@
+pkgname=petplayer
+pkgver=1.1
+pkgrel=1
+pkgdesc="Python, PySide6 ve libmpv ile video oynatici"
+arch=('any')
+url="https://github.com/samethazretleri/PetPlayer"
+license=('GPL-3.0-or-later')
+depends=('python' 'pyside6' 'python-mpv' 'mpv' 'qt6-wayland')
+
+package() {
+    local root="$startdir/.."
+    install -Dm644 "$root"/*.py "$root/icon.png" -t "$pkgdir/usr/share/petplayer"
+    install -Dm644 "$root/icon.png" "$pkgdir/usr/share/pixmaps/petplayer.png"
+    install -Dm644 "$startdir/petplayer.desktop" -t "$pkgdir/usr/share/applications"
+    install -Dm644 "$root/LICENSE" -t "$pkgdir/usr/share/licenses/$pkgname"
+    install -Dm755 /dev/stdin "$pkgdir/usr/bin/petplayer" <<'END'
+#!/bin/sh
+exec /usr/bin/python /usr/share/petplayer/main.py "$@"
+END
+}

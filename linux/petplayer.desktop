@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PetPlayer
+GenericName=Video Oynatici
+Exec=petplayer %f
+Icon=petplayer
+Terminal=false
+Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/x-msvideo;video/quicktime;video/webm;video/x-flv;video/x-ms-wmv;video/mp2t;
+StartupWMClass=petplayer

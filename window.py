@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QWidget)
 from PySide6.QtGui import QImage
 from PySide6.QtCore import QPoint, QSize, QTimer, Qt
+from PySide6.QtDBus import QDBusConnection, QDBusInterface
 
 from frame import EDGE, FrameMixin
 from menus import MenuMixin
@@ -468,14 +469,30 @@ class Window(FrameMixin, MenuMixin, QMainWindow):
         
     def keep_screen_on(self, playing):
         """Video oynarken ekran kapanmasin."""
-        if sys.platform != "win32" or playing == getattr(self, "screen_locked", False):
+        if playing == getattr(self, "screen_locked", False):
             return
         self.screen_locked = playing
+        if sys.platform != "win32":
+            self.inhibit_screensaver(playing)
+            return
         flags = 0x80000000                  # ES_CONTINUOUS
         if playing:
             flags |= 0x00000002 | 0x00000001    # ekran ve sistem acik kalsin
         ctypes.windll.kernel32.SetThreadExecutionState(flags)
         
+    def inhibit_screensaver(self, playing):
+        """Linux: masaustune D-Bus ile "ekrani kapatma" de."""
+        name = "petplayer-inhibit"
+        if not playing:
+            # baglanti kapaninca masaustu engeli kendiliginden kaldirir
+            QDBusConnection.disconnectFromBus(name)
+            return
+        bus = QDBusConnection.connectToBus(QDBusConnection.SessionBus, name)
+        saver = QDBusInterface("org.freedesktop.ScreenSaver",
+                               "/org/freedesktop/ScreenSaver",
+                               "org.freedesktop.ScreenSaver", bus)
+        saver.call("Inhibit", "PetPlayer", "Video oynatiliyor")
+
     def refresh(self):
         # birakma olayi kacarsa (Alt+Tab, menu vb.) hiz 2x'te takili kalmasin
         if not QApplication.mouseButtons() & Qt.LeftButton:
